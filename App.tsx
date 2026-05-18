@@ -67,9 +67,9 @@ const App: React.FC = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const MAX_SIZE_MB = 100;
+    const MAX_SIZE_MB = 4.5;
     if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-      setState(prev => ({ ...prev, error: `Forensic limit exceeded. Files must be under ${MAX_SIZE_MB}MB.` }));
+      setState(prev => ({ ...prev, error: `Vercel serverless limit exceeded. Files must be under ${MAX_SIZE_MB}MB.` }));
       return;
     }
 
@@ -296,7 +296,7 @@ const App: React.FC = () => {
                           </div>
                           <div className="space-y-2">
                             <h3 className="text-3xl font-bold font-display text-white italic">Import Evidence</h3>
-                            <p className="text-gray-500 font-mono text-xs uppercase tracking-widest">Supports MP4, MOV, JPG, PNG (Max 100MB)</p>
+                            <p className="text-gray-500 font-mono text-xs uppercase tracking-widest">Supports MP4, MOV, JPG, PNG (Max 4.5MB)</p>
                           </div>
                           <input 
                             type="file" 
